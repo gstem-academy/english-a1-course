@@ -236,6 +236,10 @@ html,body{margin:0;background:#f2f0ec}
 .sc-micbar { background: #fff8e6; border: 1px solid #f0d9a8; border-radius: 12px; padding: 10px 12px; margin: 10px 0 14px; }
 .sc-micbar .sc-note { margin: 0 0 8px; }
 .sc-badge-self { font-weight: 800; font-size: 13.5px; padding: 5px 11px; border-radius: 999px; background: #eef1f6; color: #3d5a72; }
+
+/* per-line recording feedback: always visible next to the button that was pressed */
+.sc-sh-status { margin: 8px 0 0; font-size: 13.5px; line-height: 1.45; color: #2c4a63; }
+.sc-sh-status:empty { display: none; }
 </style>
 </head>
 <body>
@@ -877,6 +881,7 @@ function start(host, PHOTOS){
             (micState === "blocked" ? '<button type="button" class="sc-btn sc-btn-sm sc-btn-ghost" data-act="self" data-key="' + key + '">I said it out loud</button>' : '') +
             (got && got.self ? '<span class="sc-badge-self">practised</span>' : got ? '<span class="sc-badge-score ' + (got.score >= 80 ? 'is-high' : got.score >= 50 ? 'is-mid' : 'is-low') + '">' + got.score + '%</span>' : '') +
           '</div>' +
+          '<p class="sc-sh-status" id="sc-shst-' + key + '"></p>' +
           (got && got.self ? '<p class="sc-heard">Marked as practised. Open the course in its own window to get a score out of 100.</p>' : '') +
           (got && !got.self ? '<p class="sc-heard">Heard: ' + esc(got.heard || '(nothing)') +
             (got.missed && got.missed.length ? ' · missed: ' + esc(got.missed.join(', ')) : ' · every word matched') + '</p>' : '') +
@@ -980,51 +985,68 @@ function start(host, PHOTOS){
     return { score: Math.max(0, Math.min(100, Math.round(pct))), missed: missed };
   }
 
-  function record(key, target){
-    const note = host.querySelector("#sc-recn");
-    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if(!SR){ if(note) note.textContent = "This browser cannot record and score. Open the course in Chrome on a phone or laptop, or use Listen and repeat out loud."; return; }
-    if(micState === "blocked"){
-      if(note) note.textContent = "Chrome blocked the microphone. Allow it: lock or tune icon at the left of the address bar, Site settings, Microphone, Allow, then reload and press Record. If this page is inside a preview frame, press Open the course at its own address above.";
-      return;
+  const MICHELP = "Chrome blocked the microphone. Allow it: click the lock or tune icon at the left of the address bar, open Site settings, set Microphone to Allow, then reload the page and press Record. If Chrome is allowed but macOS is not, open System Settings > Privacy & Security > Microphone and switch Google Chrome on, then quit Chrome and open it again.";
+
+  function record(key, target, btn){
+    function say(msg){
+      const rn = host.querySelector("#sc-shst-" + key);
+      const cn = host.querySelector("#sc-recn");
+      if(rn) rn.textContent = msg;
+      if(cn) cn.textContent = msg;
     }
+    function label(t){ if(btn) btn.textContent = t; }
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if(!SR){ say("This browser has no speech recognition. Open the course in Chrome on a phone or laptop, or press Listen and repeat out loud."); return; }
+    if(micState === "blocked"){ say(MICHELP); return; }
+    // feedback the instant the button is pressed, whatever happens next
+    label("Starting...");
+    say("Starting the microphone...");
     try{ window.speechSynthesis && window.speechSynthesis.cancel(); }catch(e){}
     host.classList.add("is-recording");
-    const rec = new SR();
+    let rec = null, finished = false, started = false;
+    function stop(){ host.classList.remove("is-recording"); label("Record"); }
+    try{ rec = new SR(); }
+    catch(e){ stop(); say("Chrome refused to create the speech recogniser (" + ((e && e.name) || "error") + "). Reload the page and press Record again."); return; }
     rec.lang = "en-US"; rec.continuous = false; rec.interimResults = false; rec.maxAlternatives = 1;
     rec.onstart = () => {
-      micState = "ok";
+      started = true; micState = "ok";
       const bar = host.querySelector("#sc-micbar"); if(bar) bar.classList.add("is-hidden");
+      label("Recording...");
+      say("Recording... say the sentence now.");
     };
-    if(note) note.textContent = "Recording… say the sentence now. Listening is paused while you record.";
-    let finished = false;
-    function stop(){ host.classList.remove("is-recording"); }
     rec.onresult = (ev) => {
       finished = true; stop();
       const said = (ev.results[0][0].transcript || "").trim();
       const out = scoreSpeech(target, said);
       shadow[key] = { score: out.score, heard: said, missed: out.missed };
       render();
-      const n2 = host.querySelector("#sc-recn");
-      if(n2) n2.textContent = said ? "Scored from your recording." : "Nothing was heard. Press Record and speak a little louder.";
+      say(said ? "Scored from your recording." : "Nothing was heard. Press Record and speak a little louder.");
     };
     rec.onerror = (ev) => {
       finished = true; stop();
-      const noMic = (ev.error === "not-allowed" || ev.error === "service-not-allowed");
+      const code = (ev && ev.error) || "unknown";
+      const noMic = (code === "not-allowed" || code === "service-not-allowed");
       if(noMic){ micState = "blocked"; render(); }
-      const n2 = host.querySelector("#sc-recn");
-      if(n2) n2.textContent = noMic
-          ? "Chrome blocked the microphone. Allow it: lock or tune icon at the left of the address bar, Site settings, Microphone, Allow, then reload and press Record. If this page is inside a preview frame, open the course at its own address instead."
-        : ev.error === "no-speech" ? "I did not hear anything. Press Record and speak clearly."
-        : ev.error === "network" ? "The speech service did not answer. Check the internet and press Record again."
-        : "Could not score that recording (" + ev.error + "). Press Record and try again.";
+      say(noMic ? MICHELP
+        : code === "no-speech" ? "I did not hear anything (no-speech). Press Record and speak clearly."
+        : code === "network" ? "Chrome's speech service did not answer (network). Check the internet, or try again in a moment."
+        : code === "audio-capture" ? "Chrome could not reach a microphone (audio-capture). Check that a microphone is connected, then press Record again."
+        : code === "aborted" ? "Recording was stopped (aborted). Press Record again."
+        : "Recording failed: " + code + ". Press Record and try again.");
     };
     rec.onend = () => {
       stop();
-      if(!finished){ const n2 = host.querySelector("#sc-recn"); if(n2) n2.textContent = "Nothing was heard. Press Record and speak a little louder."; }
+      if(!finished){ say("Nothing was heard. Press Record and speak a little louder."); }
     };
     try{ rec.start(); }
-    catch(e){ stop(); if(note) note.textContent = "Recording is already running. Wait a moment and press Record again."; }
+    catch(e){ stop(); say("Recording did not start (" + ((e && e.name) || "error") + "). Press Record again."); return; }
+    // if Chrome says nothing at all, say what to check instead of staying silent
+    setTimeout(() => {
+      if(finished || started) return;
+      stop();
+      say("Chrome did not start recording and did not report an error. Check both microphone switches: System Settings > Privacy & Security > Microphone, where Google Chrome must be on, and this site's microphone setting (lock icon > Site settings > Microphone > Allow). Then reload and press Record.");
+      try{ rec.abort && rec.abort(); }catch(e){}
+    }, 6000);
   }
 
   host.addEventListener("click", (e) => {
@@ -1085,7 +1107,7 @@ function start(host, PHOTOS){
       render();
       return;
     }
-    if(act === "rec"){ record(b.getAttribute("data-key"), b.getAttribute("data-say")); return; }
+    if(act === "rec"){ record(b.getAttribute("data-key"), b.getAttribute("data-say"), b); return; }
     if(act === "popout"){
       // the preview page itself blocks the microphone (its headers disable it),
       // so send the student to the course's own address instead
