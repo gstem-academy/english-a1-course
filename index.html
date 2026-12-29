@@ -231,6 +231,12 @@ html,body{margin:0;background:#f2f0ec}
 .sc-assign .sc-ta { width: 100%; box-sizing: border-box; border: 1px solid var(--sc-line); border-radius: 12px; padding: 12px 14px; font: inherit; font-size: 16px; line-height: 1.5; min-height: 120px; resize: vertical; background: #fff; color: #16202e; }
 .sc-assignbtns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .sc-btn.is-done { background: #1d7a4f; border-color: #1d7a4f; color: #fff; }
+/* result page: the course opens straight after the assessment */
+.sc-opennow { margin: 18px 0 6px; padding: 18px 20px; border-radius: 16px; background: #e6f6ec; border: 1.5px solid #1d7a4f; display: grid; gap: 10px; justify-items: start; }
+.sc-opennow-t { margin: 0; font-size: 19px; font-weight: 800; color: #0b2545; line-height: 1.45; }
+.sc-opennow-ar { margin: 0; font-size: 16px; font-weight: 700; color: #14663f; line-height: 1.6; }
+.sc-opennow .sc-btn-start { background: #1d7a4f; border: 1.5px solid #1d7a4f; color: #fff; font-size: 17px; font-weight: 800; padding: 14px 22px; border-radius: 12px; text-decoration: none; display: inline-block; }
+.sc-opennow .sc-btn-start:hover { background: #166b41; border-color: #166b41; }
 
 /* recording inside a preview frame: explain and offer the course's own window */
 .sc-micbar { background: #fff8e6; border: 1px solid #f0d9a8; border-radius: 12px; padding: 10px 12px; margin: 10px 0 14px; }
@@ -902,6 +908,11 @@ function start(host, PHOTOS){
       (s.speakingDone ? '' : (s.objectiveDone
         ? '<p class="sc-note">The speaking and repeat parts you have not recorded yet count as zero, and they are worth 40 of the 100 points. Record them to raise the score.</p>'
         : '<p class="sc-note">This score is reading and listening only, because those parts are not finished yet. The speaking and repeat parts are worth 40 of the 100 points.</p>')) +
+      '<div class="sc-opennow">' +
+        '<p class="sc-opennow-t">The course opens immediately after this assessment. Nothing is held back and there is nothing to wait for: you can start Week 1 right now.</p>' +
+        '<p class="sc-opennow-ar" dir="rtl">الكورس بيفتح على طول بعد التقييم — تقدر تبدأ الأسبوع الأول دلوقتي.</p>' +
+        '<button type="button" class="sc-btn sc-btn-start" data-act="go" data-kind="week" data-n="1">Start the course now &#8594;</button>' +
+      '</div>' +
       '<table class="sc-band sc-breakdown"><tbody>' +
         '<tr><td>Reading</td><td><b>' + s.r + ' / ' + R + '</b></td></tr>' +
         '<tr><td>Listening</td><td><b>' + s.l + ' / ' + L + '</b></td></tr>' +
@@ -913,7 +924,7 @@ function start(host, PHOTOS){
       '</tbody></table>' +
       '<p class="sc-note">' + esc(b.note) + '</p>' +
       '<p>Suggested start: <b>' + esc(startAt) + '</b>.</p>' +
-      '<p class="sc-note">Finished. Send this result to the academy on WhatsApp and ask about the price of the course, online or in person.</p>' +
+      '<p class="sc-note">Finished. The course is open to you from now on. Send this result to the academy on WhatsApp and ask about the price of the course, online or in person.</p>' +
       '<div class="sc-cta">' +
         '<a class="sc-btn" href="https://wa.me/966551066456?text=' + encodeURIComponent(msg) + '">Send my result and ask about the price</a>' +
         '<a class="sc-btn sc-btn-ghost" href="https://wa.me/966551066456?text=' + encodeURIComponent(priceMsg) + '">Ask about the price only</a>' +
