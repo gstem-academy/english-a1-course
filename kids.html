@@ -442,4 +442,22 @@ section[id] { scroll-margin-top: 84px; }
     }
   });
 })();
+</script><script data-kids-deeplink>
+(function(){
+  function q(n){ var m = new RegExp('[?&]'+n+'=([^&#]+)').exec(location.search); return m ? decodeURIComponent(m[1]) : null; }
+  var w = q('w');
+  if(!w) return;
+  var tries = 0;
+  (function run(){
+    var el = document.getElementById('w' + w);
+    if(el){
+      var y = el.getBoundingClientRect().top + window.pageYOffset - 60;
+      window.scrollTo(0, y);
+      el.style.outline = '3px solid #f5821f';
+      el.style.outlineOffset = '6px';
+      return;
+    }
+    if(++tries < 30) setTimeout(run, 300);
+  })();
+})();
 </script></body></html>
