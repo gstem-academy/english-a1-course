@@ -299,9 +299,11 @@ section[id] { scroll-margin-top: 84px; }
 <script>
 (function(){
   var CONTR = {"i'm":"i am","it's":"it is","don't":"do not","doesn't":"does not","can't":"can not","cannot":"can not","won't":"will not","i'll":"i will","we'll":"we will","that's":"that is","what's":"what is","there's":"there is","isn't":"is not","aren't":"are not","didn't":"did not","let's":"let us","you're":"you are","we're":"we are","they're":"they are","i've":"i have","i'd":"i would","where's":"where is","who's":"who is","how's":"how is"};
+  var SAME = {"sarah":"sara","sarra":"sara","umar":"omar","nora":"noura","norah":"noura","ahmad":"ahmed","maia":"maya","luka":"lucas","diegoo":"diego",
+    "there":"their","theyre":"their","to":"two","too":"two","for":"four","hear":"here","its":"it is","wright":"write","knew":"new","no":"know","hour":"our","buy":"by","bye":"by","won":"one","son":"sun","sea":"see","weak":"week","meet":"meat","plane":"plain","weight":"wait","brake":"break","would":"wood","aloud":"allowed","peace":"piece","tale":"tail","hole":"whole","whether":"weather","witch":"which","right":"write","flour":"flower"};
   function norm(s){
     var x = String(s).toLowerCase().replace(/[^a-z0-9' ]/g, ' ');
-    return x.split(/\s+/).filter(Boolean).map(function(w){ return CONTR[w] || w; }).join(' ').split(/\s+/).filter(Boolean);
+    return x.split(/\s+/).filter(Boolean).map(function(w){ return CONTR[w] || w; }).join(' ').split(/\s+/).filter(Boolean).map(function(w){ return SAME[w] || w; });
   }
   function matchWords(target, said){
     var T = norm(target), S = norm(said);
@@ -326,7 +328,9 @@ section[id] { scroll-margin-top: 84px; }
     var pct = 100 * r.matched / r.tokens.length;
     if(r.saidLen > r.tokens.length + 4) pct -= 10;
     if(r.saidLen < Math.max(2, r.tokens.length * 0.4)) pct = Math.min(pct, 40);
-    return { score: Math.max(0, Math.min(100, Math.round(pct))), missed: r.tokens.filter(function(_, k){ return !r.hit[k]; }) };
+    var miss = [], seen = {};
+    r.tokens.forEach(function(t, k){ if(!r.hit[k] && !seen[t]){ seen[t] = 1; miss.push(t); } });
+    return { score: Math.max(0, Math.min(100, Math.round(pct))), missed: miss };
   }
   var MICHELP = "The microphone is blocked. Allow it: tap the lock or settings icon at the left of the address bar, open Site settings, set Microphone to Allow, then reload the page and press Record.";
   var micState = 'unknown';
