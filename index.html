@@ -493,12 +493,13 @@ function start(host, PHOTOS){
       {k:"dlg", label:"Dialogues"},
       {k:"words", label:"Word bank"},
       {k:"biz", label:"Business"},
+      {k:"csr", label:"Customer Support"},
     ];
     COURSE.weeks.forEach(w => items.push({k:"week", n:w.n, label:"W" + w.n, lock: !weekOpen(w.n)}));
     navEl.innerHTML = items.map(it => {
       const active = (it.k === page.kind && (it.n || 0) === (page.n || 0)) ? " is-on" : "";
       const locked = it.lock ? " is-locked" : "";
-      const act = it.lock ? "lock" : "go";
+      const act = it.k === "csr" ? "csr" : (it.lock ? "lock" : "go");
       return '<button type="button" class="sc-pill' + active + locked + '" data-act="' + act + '" data-kind="' + it.k + '" data-n="' + (it.n || 0) + '">' + (it.lock ? "\uD83D\uDD12 " : "") + it.label + '</button>';
     }).join("");
   }
@@ -1375,6 +1376,7 @@ function start(host, PHOTOS){
     const b = e.target.closest("[data-act]");
     if(!b) return;
     const act = b.getAttribute("data-act");
+    if(act === "csr"){ location.href = "csr.html"; return; }
     if(act === "go"){
       const kind = b.getAttribute("data-kind");
       const n = parseInt(b.getAttribute("data-n"), 10) || 0;
