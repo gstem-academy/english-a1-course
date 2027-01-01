@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English for Customer Support · G-STEM Academy</title><style>
+@page { size: A4; }
+* { box-sizing: border-box; }
+body { margin:0; background:#f2f0ec; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; color:#14263c; line-height:1.55; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 14px 14px 60px; }
+.nav { display:flex; gap:8px; overflow-x:auto; padding:10px 6px; position:sticky; top:0; z-index:5; background:#0b2545; border-radius:14px; }
+.pill { flex:0 0 auto; border:1px solid rgba(255,255,255,.28); background:transparent; color:#fff; font:inherit; font-size:14px; font-weight:600; padding:7px 13px; border-radius:999px; cursor:pointer; white-space:nowrap; }
+.pill.on { background:#f5821f; border-color:#f5821f; color:#1b1200; }
+.hero { background:linear-gradient(160deg,#0b2545 0%,#17395c 60%,#0f766e 100%); color:#fff; border-radius:20px; padding:38px 28px; margin-top:14px; }
+.badge { display:inline-block; background:#f5821f; color:#1b1200; font-size:12px; font-weight:800; letter-spacing:.09em; text-transform:uppercase; padding:5px 11px; border-radius:999px; margin-bottom:14px; }
+h1 { font-size:36px; line-height:1.12; margin:0 0 10px; font-weight:800; }
+h2 { font-size:23px; margin:0 0 8px; color:#0b2545; }
+h3 { font-size:16px; margin:0 0 8px; color:#0b2545; }
+.sub { font-size:17px; color:#dce6f2; margin:0 0 18px; }
+.stats { display:flex; gap:10px; flex-wrap:wrap; margin-top:6px; }
+.stat { background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.22); border-radius:12px; padding:10px 14px; }
+.stat b { display:block; font-size:20px; }
+.stat span { font-size:12px; color:#cfe0f2; }
+.card { background:#fff; border:1px solid #e2e8f0; border-radius:16px; padding:22px 22px; margin-top:16px; }
+.kick { font-size:12px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:#b35c00; margin:0 0 6px; }
+.note { font-size:14px; color:#4a5b6d; }
+ul.can { list-style:none; padding:0; margin:6px 0 0; }
+ul.can li { padding-left:22px; position:relative; margin-bottom:6px; }
+ul.can li:before { content:"✓"; position:absolute; left:0; color:#f5821f; font-weight:800; }
+.words { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:10px; margin-top:12px; }
+.word { border:1px solid #e2e8f0; border-radius:12px; padding:12px 13px; display:flex; gap:10px; align-items:flex-start; }
+.word .t { flex:1; }
+.word .en { font-weight:800; color:#0b2545; }
+.word .ar { font-size:13.5px; color:#5a6b7d; direction:rtl; text-align:right; }
+.word .ex { font-size:12.8px; color:#33475b; margin-top:4px; }
+.spk { border:0; background:#f5821f; color:#1b1200; width:30px; height:30px; border-radius:50%; cursor:pointer; font-size:13px; flex:0 0 30px; }
+.dlg { margin-top:12px; }
+.line { display:flex; gap:10px; margin-bottom:9px; }
+.line.b { flex-direction:row-reverse; }
+.line .who { font-size:11.5px; font-weight:800; color:#5a6b7d; min-width:52px; text-align:right; }
+.line.b .who { text-align:left; }
+.bubble { background:#f4f7fb; border:1px solid #e2e8f0; border-radius:12px; padding:9px 12px; max-width:78%; }
+.line.b .bubble { background:#fff4e8; border-color:#ffd9b0; }
+.bubble .en { font-size:14.5px; }
+.bubble .ar { font-size:12.8px; color:#5a6b7d; direction:rtl; text-align:right; margin-top:3px; }
+.voices { font-size:13px; color:#5a6b7d; margin:6px 0 2px; }
+.phr { border-bottom:1px dashed #e2e8f0; padding:9px 0; display:flex; gap:10px; align-items:center; }
+.phr:last-child { border-bottom:0; }
+.phr .en { flex:1; font-size:14.5px; }
+.phr .ar { font-size:12.8px; color:#5a6b7d; direction:rtl; text-align:right; min-width:40%; }
+.q { border:1px solid #e2e8f0; border-radius:12px; padding:12px 14px; margin-bottom:10px; }
+.q .qt { font-weight:700; margin-bottom:8px; }
+.opt { display:block; width:100%; text-align:left; border:1px solid #dbe3ec; background:#fbfcfe; border-radius:9px; padding:8px 11px; margin-bottom:6px; cursor:pointer; font:inherit; font-size:14px; }
+.opt.good { border-color:#1d7a4c; background:#eefaf3; }
+.opt.bad { border-color:#b3261e; background:#fdeeed; }
+.why { font-size:13px; color:#33475b; display:none; margin-top:4px; }
+.road { width:100%; border-collapse:collapse; margin-top:10px; }
+.road td { padding:8px 6px; border-bottom:1px solid #eef2f6; font-size:14px; vertical-align:top; }
+.road .n { width:34px; font-weight:800; color:#0b2545; }
+.road .st { width:88px; text-align:right; }
+.tag { font-size:11px; font-weight:800; padding:3px 8px; border-radius:999px; }
+.tag.open { background:#eefaf3; color:#1d7a4c; border:1px solid #bfe6d1; }
+.tag.soon { background:#f4f7fb; color:#5a6b7d; border:1px solid #dbe3ec; }
+.foot { margin-top:26px; font-size:12.5px; color:#5a6b7d; display:flex; justify-content:space-between; }
+.hide { display:none; }
+</style></head>
+<body><div class="wrap">
+<nav class="nav">
+  <button class="pill on" data-k="cover">Cover</button>
+  <button class="pill" data-k="who">Who it is for</button>
+  <button class="pill" data-k="road">The 12 units</button>
+  <button class="pill" data-k="unit1">Unit 1</button>
+</nav>
+
+<section id="sec-cover">
+  <div class="hero">
+    <div class="badge">G-STEM Academy · Customer Support</div>
+    <h1>English for Customer Support</h1>
+    <p class="sub">From zero to fluent on the phone, in chat and in email. Built for the job, not for an exam.</p>
+    <div class="stats">
+      <div class="stat"><b>12</b><span>units, zero to fluent</span></div>
+      <div class="stat"><b>120</b><span>words of the job</span></div>
+      <div class="stat"><b>2</b><span>voices in every dialogue</span></div>
+      <div class="stat"><b>1</b><span>live session each week</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>What this section is</h3>
+    <p class="note">A support job is a language job. You need to understand an angry customer on a bad line, ask one clear question, say what you can do, and write it down. This section teaches exactly that, in the order the job asks for it: the first contact, the angry customer, the phone, chat, email, orders, payments, technical problems, the hard conversations, then the numbers and the interview.</p>
+    <p class="note">Unit 1 is open now. The rest open as they are written, and your subscription covers all of them.</p>
+  </div>
+</section>
+
+<section id="sec-who" class="hide">
+  <div class="card">
+    <h3>Who it is for</h3>
+    <ul class="can">
+      <li>You want a job as a customer support representative, in a call centre, in chat, or from home.</li>
+      <li>You already work in support but your English stops you from taking the harder contacts.</li>
+      <li>You can read simple English and you are ready to speak from the first session.</li>
+      <li>You need the words of the job: ticket, escalate, refund, priority, follow up.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>What a week looks like</h3>
+    <p class="note">One unit a week. Twelve words and one dialogue you hear with two voices and repeat out loud. A grammar block with the trap. Ten phrases you keep. A quiz that explains every answer. Then a live session where we run the calls as role-plays, and homework you send back.</p>
+  </div>
+  <div class="card">
+    <h3>What you can do at the end</h3>
+    <ul class="can">
+      <li>Take a call from an angry customer and stay in control.</li>
+      <li>Open a ticket, set the priority and write the note.</li>
+      <li>Explain a delay, a charge or a refund without promising what you cannot do.</li>
+      <li>Sit a support interview in English and talk about your own experience.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="sec-road" class="hide">
+  <div class="card">
+    <h3>The twelve units</h3>
+    <p class="note">Each unit is one week: words, a dialogue, grammar, phrases, a quiz, role-plays and homework.</p>
+    <table class="road"><tr><td class="n">1</td><td><b>The first contact</b><div class="note">Greet, listen and open a ticket</div></td><td class="st"><span class="tag open">Open now</span></td></tr><tr><td class="n">2</td><td><b>The angry customer</b><div class="note">Stay calm, apologise, take control</div></td><td class="st"><span class="tag soon">Next</span></td></tr><tr><td class="n">3</td><td><b>On the phone</b><div class="note">Answer, hold, transfer, close the call</div></td><td class="st"><span class="tag soon">Next</span></td></tr><tr><td class="n">4</td><td><b>Chat and live support</b><div class="note">Short replies, one question at a time</div></td><td class="st"><span class="tag soon">Next</span></td></tr><tr><td class="n">5</td><td><b>Email and tickets</b><div class="note">Write a clear reply and a follow-up</div></td><td class="st"><span class="tag soon">Next</span></td></tr><tr><td class="n">6</td><td><b>Orders and deliveries</b><div class="note">Check an order, explain a delay</div></td><td class="st"><span class="tag soon">Next</span></td></tr><tr><td class="n">7</td><td><b>Payments and refunds</b><div class="note">Explain a charge, start a refund</div></td><td class="st"><span class="tag soon">Next</span></td></tr><tr><td class="n">8</td><td><b>Technical problems</b><div class="note">Ask the right questions, escalate</div></td><td class="st"><span class="tag soon">Next</span></td></tr><tr><td class="n">9</td><td><b>Difficult conversations</b><div class="note">Say no, hold a limit, keep the customer</div></td><td class="st"><span class="tag soon">Next</span></td></tr><tr><td class="n">10</td><td><b>Numbers and reports</b><div class="note">Talk about targets, CSAT and volume</div></td><td class="st"><span class="tag soon">Next</span></td></tr><tr><td class="n">11</td><td><b>The job interview</b><div class="note">Tell your story, answer the hard questions</div></td><td class="st"><span class="tag soon">Next</span></td></tr><tr><td class="n">12</td><td><b>Fluent under pressure</b><div class="note">Back-to-back calls, accents, speed</div></td><td class="st"><span class="tag soon">Next</span></td></tr></table>
+  </div>
+</section>
+
+
+<section id="sec-unit1" class="hide">
+  <div class="card">
+    <p class="kick">Unit 1</p>
+    <h2>The first contact</h2>
+    <ul class="can"><li>Greet a customer and find the real problem</li><li>Open a ticket and set the priority</li><li>Close the contact with a clear next step</li></ul>
+  </div>
+  <div class="card">
+    <h3>Words you will use every day</h3>
+    <p class="note">Tap ▶ and say the word after it. These twelve words come back in every unit.</p>
+    <div class="words"><div class="word"><button class="spk" data-say="Customer">▶</button><div class="t"><div class="en">Customer</div><div class="ar">عميل</div><div class="ex">The customer cannot log in to her account.</div></div></div><div class="word"><button class="spk" data-say="Support">▶</button><div class="t"><div class="en">Support</div><div class="ar">دعم</div><div class="ex">I work in customer support for a phone company.</div></div></div><div class="word"><button class="spk" data-say="Agent">▶</button><div class="t"><div class="en">Agent</div><div class="ar">موظف دعم</div><div class="ex">Your agent will call you back today.</div></div></div><div class="word"><button class="spk" data-say="Ticket">▶</button><div class="t"><div class="en">Ticket</div><div class="ar">تذكرة</div><div class="ex">I opened a ticket for your order.</div></div></div><div class="word"><button class="spk" data-say="Issue">▶</button><div class="t"><div class="en">Issue</div><div class="ar">مشكلة</div><div class="ex">What is the issue with the app?</div></div></div><div class="word"><button class="spk" data-say="Request">▶</button><div class="t"><div class="en">Request</div><div class="ar">طلب</div><div class="ex">We received your request this morning.</div></div></div><div class="word"><button class="spk" data-say="Reply">▶</button><div class="t"><div class="en">Reply</div><div class="ar">يرد / رد</div><div class="ex">I will reply to your email in one hour.</div></div></div><div class="word"><button class="spk" data-say="Resolve">▶</button><div class="t"><div class="en">Resolve</div><div class="ar">يحل</div><div class="ex">We resolved the problem in ten minutes.</div></div></div><div class="word"><button class="spk" data-say="Escalate">▶</button><div class="t"><div class="en">Escalate</div><div class="ar">يصعّد</div><div class="ex">I will escalate this to the technical team.</div></div></div><div class="word"><button class="spk" data-say="Priority">▶</button><div class="t"><div class="en">Priority</div><div class="ar">أولوية</div><div class="ex">A blocked account is high priority.</div></div></div><div class="word"><button class="spk" data-say="Queue">▶</button><div class="t"><div class="en">Queue</div><div class="ar">قائمة الانتظار</div><div class="ex">Your ticket is next in the queue.</div></div></div><div class="word"><button class="spk" data-say="Follow up">▶</button><div class="t"><div class="en">Follow up</div><div class="ar">يتابع</div><div class="ex">I will follow up with you tomorrow.</div></div></div></div>
+  </div>
+  <div class="card">
+    <h3>Dialogue · The order that never arrived</h3>
+    <p class="voices">Two voices: Lina (the agent) and Omar (the customer).</p>
+    <div class="dlg"><div class="line b"><div class="who">Omar</div><div class="bubble"><div class="en">Hello? Is this the support line? I have been waiting for eleven days! <button class="spk" data-say="Hello? Is this the support line? I have been waiting for eleven days!">▶</button></div><div class="ar">ألو؟ ده الدعم؟ أنا مستني حداشر يوم!</div></div></div><div class="line "><div class="who">Lina</div><div class="bubble"><div class="en">Good morning, thank you for calling. My name is Lina. I am sorry about the wait. Can I take your order number, please? <button class="spk" data-say="Good morning, thank you for calling. My name is Lina. I am sorry about the wait. Can I take your order number, please?">▶</button></div><div class="ar">صباح الخير، شكراً لاتصالك. أنا لينا. آسفة على الانتظار. ممكن رقم الطلب لو سمحت؟</div></div></div><div class="line b"><div class="who">Omar</div><div class="bubble"><div class="en">It is 4471. I paid extra for two-day delivery. <button class="spk" data-say="It is 4471. I paid extra for two-day delivery.">▶</button></div><div class="ar">رقمه ٤٤٧١. دفعت زيادة عشان التوصيل في يومين.</div></div></div><div class="line "><div class="who">Lina</div><div class="bubble"><div class="en">Thank you. I can see the order. It left our warehouse on Monday and it is still with the courier. I understand why you are frustrated. <button class="spk" data-say="Thank you. I can see the order. It left our warehouse on Monday and it is still with the courier. I understand why you are frustrated.">▶</button></div><div class="ar">شكراً. الطلب ظاهر عندي. خرج من المخزن يوم الاتنين ولسه مع شركة الشحن. فاهمة إزعاجك.</div></div></div><div class="line b"><div class="who">Omar</div><div class="bubble"><div class="en">So where is it now? <button class="spk" data-say="So where is it now?">▶</button></div><div class="ar">طيب هو فين دلوقتي؟</div></div></div><div class="line "><div class="who">Lina</div><div class="bubble"><div class="en">The courier says it is at the local depot. I am opening a ticket now and marking it high priority. You will get an email today with the new delivery time. <button class="spk" data-say="The courier says it is at the local depot. I am opening a ticket now and marking it high priority. You will get an email today with the new delivery time.">▶</button></div><div class="ar">شركة الشحن بتقول إنه في المخزن المحلي. بفتح تذكرة دلوقتي وبحطها أولوية عالية. هيوصلك إيميل النهاردة بموعد التوصيل الجديد.</div></div></div><div class="line b"><div class="who">Omar</div><div class="bubble"><div class="en">And if it does not come? <button class="spk" data-say="And if it does not come?">▶</button></div><div class="ar">ولو مجاش؟</div></div></div><div class="line "><div class="who">Lina</div><div class="bubble"><div class="en">Then call us with this ticket number and we will send a replacement or refund you. Is there anything else I can help you with? <button class="spk" data-say="Then call us with this ticket number and we will send a replacement or refund you. Is there anything else I can help you with?">▶</button></div><div class="ar">لو مجاش، كلمنا بالرقم ده وهنبعت بديل أو نرجّع فلوسك. في حاجة تانية أقدر أساعدك فيها؟</div></div></div><div class="line b"><div class="who">Omar</div><div class="bubble"><div class="en">No. Thank you, Lina. <button class="spk" data-say="No. Thank you, Lina.">▶</button></div><div class="ar">لأ. شكراً يا لينا.</div></div></div></div>
+  </div>
+  <div class="card">
+    <h3>Grammar · Polite questions: Can I ...? Could you ...? May I ...?</h3>
+    <p class="note">Use Can I + verb to offer help, Could you + verb to ask the customer for something, and May I + verb for a formal request such as putting someone on hold. The customer hears a question, not an order.</p>
+    <div class="phr"><button class="spk" data-say="Can I take your order number, please?">▶</button><div class="en">Can I take your order number, please?</div></div><div class="phr"><button class="spk" data-say="Could you send me a photo of the screen?">▶</button><div class="en">Could you send me a photo of the screen?</div></div><div class="phr"><button class="spk" data-say="May I put you on hold for a moment?">▶</button><div class="en">May I put you on hold for a moment?</div></div><div class="phr"><button class="spk" data-say="I will send you an email today.">▶</button><div class="en">I will send you an email today.</div></div>
+    <p class="note" style="margin-top:8px"><b>Watch out:</b> Not: Give me your order number. Say: Could you give me your order number, please?</p>
+  </div>
+  <div class="card">
+    <h3>Ten phrases to keep</h3>
+    <div class="phr"><button class="spk" data-say="Thank you for contacting us. How can I help you today?">▶</button><div class="en">Thank you for contacting us. How can I help you today?</div><div class="ar">شكراً لاتصالك بينا. أقدر أساعدك في إيه؟</div></div><div class="phr"><button class="spk" data-say="I am sorry about that. Let me check it for you.">▶</button><div class="en">I am sorry about that. Let me check it for you.</div><div class="ar">آسف على ده. خليني أشوفهولك.</div></div><div class="phr"><button class="spk" data-say="Could you give me your order number, please?">▶</button><div class="en">Could you give me your order number, please?</div><div class="ar">ممكن رقم الطلب لو سمحت؟</div></div><div class="phr"><button class="spk" data-say="May I put you on hold for a moment?">▶</button><div class="en">May I put you on hold for a moment?</div><div class="ar">ممكن أستأذنك لحظة على الانتظار؟</div></div><div class="phr"><button class="spk" data-say="I understand why you are frustrated.">▶</button><div class="en">I understand why you are frustrated.</div><div class="ar">فاهم إن ده مضايقك.</div></div><div class="phr"><button class="spk" data-say="I have opened a ticket for you.">▶</button><div class="en">I have opened a ticket for you.</div><div class="ar">فتحتلك تذكرة.</div></div><div class="phr"><button class="spk" data-say="I will escalate this to the technical team.">▶</button><div class="en">I will escalate this to the technical team.</div><div class="ar">هصعّد الموضوع لفريق التقني.</div></div><div class="phr"><button class="spk" data-say="You will get an email today with the next step.">▶</button><div class="en">You will get an email today with the next step.</div><div class="ar">هيوصلك إيميل النهاردة بالخطوة الجاية.</div></div><div class="phr"><button class="spk" data-say="Is there anything else I can help you with?">▶</button><div class="en">Is there anything else I can help you with?</div><div class="ar">في حاجة تانية أقدر أساعدك فيها؟</div></div><div class="phr"><button class="spk" data-say="Thank you for your patience.">▶</button><div class="en">Thank you for your patience.</div><div class="ar">شكراً على صبرك.</div></div>
+  </div>
+  <div class="card">
+    <h3>Check yourself</h3>
+    <p class="note">Pick an answer. The right one and the reason appear straight away.</p>
+    <div class="q" data-a="1"><div class="qt">1. A customer is angry about a late order. What do you do first?</div><button class="opt">Explain the company policy</button><button class="opt">Say you are sorry and ask for the order number</button><button class="opt">Transfer the call</button><div class="why"><b>Answer:</b> Say you are sorry and ask for the order number — Apologise, then get the fact you need. = اعتذر الأول، وبعدين خد رقم الطلب.</div></div><div class="q" data-a="1"><div class="qt">2. Choose the polite request.</div><button class="opt">Send me the photo.</button><button class="opt">Could you send me the photo, please?</button><button class="opt">I want the photo now.</button><div class="why"><b>Answer:</b> Could you send me the photo, please? — Could you ... please = polite.</div></div><div class="q" data-a="1"><div class="qt">3. A blocked account is more urgent than a question about a price. The blocked account has ___.</div><button class="opt">a lower priority</button><button class="opt">a higher priority</button><button class="opt">no ticket</button><div class="why"><b>Answer:</b> a higher priority — High priority = أولوية عالية.</div></div><div class="q" data-a="0"><div class="qt">4. You cannot fix the problem yourself. You ___ it to the technical team.</div><button class="opt">escalate</button><button class="opt">resolve</button><button class="opt">reply</button><div class="why"><b>Answer:</b> escalate — Escalate = يصعّد.</div></div><div class="q" data-a="1"><div class="qt">5. The customer says: &quot;This is the third time I have called.&quot; The best reply is:</div><button class="opt">That is not our problem.</button><button class="opt">I am sorry you had to call three times. Let me fix it now.</button><button class="opt">Please call again tomorrow.</button><div class="why"><b>Answer:</b> I am sorry you had to call three times. Let me fix it now. — Acknowledge the effort, then act.</div></div><div class="q" data-a="0"><div class="qt">6. You promise an email today. That is a ___.</div><button class="opt">follow up</button><button class="opt">queue</button><button class="opt">refund</button><div class="why"><b>Answer:</b> follow up — Follow up = متابعة.</div></div>
+  </div>
+  <div class="card">
+    <h3>In the live session</h3>
+    <div class="phr"><div class="en"><b>Session 1 · 60 min</b> — The four steps of a first contact: greet, apologise, clarify, act.</div></div><div class="phr"><div class="en"><b>Session 2 · 45 min</b> — Phone practice: the same call three times, faster each time.</div></div><div class="phr"><div class="en"><b>Session 3 · 45 min</b> — Writing: the ticket note and the follow-up email.</div></div>
+    <h3 style="margin-top:14px">Role-plays</h3>
+    <ul class="can"><li>Role-play: a customer calls about a late order. Greet, apologise, get the order number, open the ticket, give the next step.</li><li>Role-play: the customer is shouting. Stay calm, let them finish, then ask one question.</li><li>Role-play: you cannot solve it today. Say what you can do, and when.</li></ul>
+    <h3 style="margin-top:14px">Homework</h3>
+    <ul class="can"><li>Write the four steps you used in the call, in English, in order.</li><li>Record the dialogue as the agent.</li><li>Learn the ten phrases by heart and use three of them in the next session.</li></ul>
+  </div>
+</section>
+
+<div class="foot"><span>G-STEM Academy · Ahmed Elserify</span><span>gstem-academy.github.io/english-a1-course</span></div>
+</div><script>
+const secs = ['cover','who','road','unit1'];
+function show(k){ secs.forEach(s => document.getElementById('sec-'+s).classList.toggle('hide', s !== k));
+  document.querySelectorAll('.pill').forEach(b => b.classList.toggle('on', b.dataset.k === k)); window.scrollTo({top:0}); }
+document.querySelectorAll('.pill').forEach(b => b.addEventListener('click', () => show(b.dataset.k)));
+function say(t){ if(!window.speechSynthesis) return; const u = new SpeechSynthesisUtterance(t); u.lang='en-US'; u.rate=0.92; speechSynthesis.cancel(); speechSynthesis.speak(u); }
+document.addEventListener('click', e => { const b = e.target.closest('[data-say]'); if(b){ say(b.dataset.say); }
+  const o = e.target.closest('.opt'); if(o && !o.parentElement.dataset.done){
+    const q = o.parentElement, right = parseInt(q.dataset.a,10);
+    q.dataset.done = '1';
+    q.querySelectorAll('.opt').forEach((x,i) => x.classList.add(i === right ? 'good' : 'bad'));
+    q.querySelector('.why').style.display = 'block';
+  }
+});
+show('cover');
+</script></body></html>
