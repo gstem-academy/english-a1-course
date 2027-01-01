@@ -1131,7 +1131,7 @@ function start(host, PHOTOS){
     const b = e.target.closest("[data-act]");
     if(!b) return;
     const act = b.getAttribute("data-act");
-    if(act === "csr"){ location.href = "csr.html"; return; }
+    if(act === "csr" || b.getAttribute("data-kind") === "csr"){ location.href = "csr.html"; return; }
     if(act === "go"){
       const kind = b.getAttribute("data-kind");
       const n = parseInt(b.getAttribute("data-n"), 10) || 0;
