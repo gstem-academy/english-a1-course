@@ -877,6 +877,7 @@ function start(host, PHOTOS){
       {k:"words", label:"Word bank"},
       {k:"biz", label:"Business"},
       {k:"csr", label:"Customer Support"},
+      {k:"pay", label:"Subscribe"},
     ];
     COURSE.weeks.forEach(w => items.push({k:"week", n:w.n, label:"W" + w.n, lock: !weekOpen(w.n)}));
     navEl.innerHTML = items.map(it => {
@@ -887,7 +888,35 @@ function start(host, PHOTOS){
     }).join("");
   }
 
-  function render(){
+  
+function payPage(){
+  return '' +
+  '<section style="max-width:900px;margin:0 auto;padding:24px 18px">' +
+  '<div style="background:linear-gradient(120deg,#0b2545,#164a7a 60%,#0f6f7a);border-radius:22px;padding:26px 22px;color:#fff">' +
+  '<div style="font-size:12px;letter-spacing:.14em;font-weight:800;color:#ffcf9a">G-STEM ACADEMY · SUBSCRIPTION</div>' +
+  '<h1 style="margin:10px 0 8px;font-size:34px;line-height:1.15">الاشتراك — الكورس كامل</h1>' +
+  '<p style="margin:0;font-size:18px;opacity:.95">300 ريال في السنة، أو ثلاث دفعات شهرية × 100 ريال.</p>' +
+  '<p style="margin:10px 0 0;font-size:15px;opacity:.85">الأسبوع الأول مفتوح مجانًا. الكود يفتح الكورس كامل لمدة 12 شهرًا.</p>' +
+  '</div>' +
+  '<div style="background:#fff;border:1px solid #e8e2d6;border-radius:20px;padding:22px;margin-top:16px;box-shadow:0 10px 30px rgba(11,37,69,.08)">' +
+  '<h2 style="margin:0 0 10px;font-size:22px;color:#0b2545">إيه اللي بتحصل عليه</h2>' +
+  '<ul style="margin:0 0 18px;padding-inline-start:20px;line-height:1.9;font-size:16px">' +
+  '<li>كورس Be Fluent كامل — 28 أسبوعًا، 209 حوارًا، بنك الكلمات كامل</li>' +
+  '<li>كورس Business — 14 أسبوعًا (الشغل والسفر والمحادثات)</li>' +
+  '<li>قسم خدمة العملاء (Customer Support) — 12 وحدة</li>' +
+  '<li>حصتان لايف شهريًا مع المدرس — تقييم ومستوى، تُحجز على واتساب بعد تفعيل الكود</li>' +
+  '</ul>' +
+  '<h2 style="margin:0 0 10px;font-size:22px;color:#0b2545">إزاي تشترك</h2>' +
+  '<ol style="margin:0;padding-inline-start:20px;line-height:1.9;font-size:16px">' +
+  '<li><b>بالكارت:</b> <a href="https://elserafy.gumroad.com/l/lfjwue" target="_blank" rel="noopener" style="color:#0f6f7a;font-weight:800">ادفع بالكارت (Gumroad)</a> — يدعم التقسيط 3 دفعات × 100 ريال. يوصلك الكود على الإيميل خلال دقائق.</li>' +
+  '<li><b>أو تحويل:</b> السعودية — تحويل بنكي على بنك الراجحي. مصر — فودافون كاش على <span dir="ltr">01093521015</span>، وابعت إثبات التحويل على واتساب.</li>' +
+  '<li><b>فعّل الكود:</b> افتح <a href="business.html" style="color:#0f6f7a;font-weight:800">صفحة الكورس</a> واكتب الكود في خانة "I have a code".</li>' +
+  '</ol>' +
+  '</div>' +
+  '</section>';
+}
+
+function render(){
     const sy = keepScroll ? (window.scrollY || 0) : 0;
     keepScroll = true;
     renderNav();
@@ -897,6 +926,7 @@ function start(host, PHOTOS){
     else if(page.kind === "dlg") mainEl.innerHTML = dlgPage();
     else if(page.kind === "words") mainEl.innerHTML = wordsPage();
     else if(page.kind === "biz") mainEl.innerHTML = bizPage();
+    else if(page.kind === "pay") mainEl.innerHTML = payPage();
     else mainEl.innerHTML = unitPage(COURSE.weeks.find(w => w.n === page.n));
     wbBind();
     asBind();
