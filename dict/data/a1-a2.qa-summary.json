@@ -1,0 +1,86 @@
+{
+ "level": "A1-A2",
+ "entries": 1843,
+ "clips": 3686,
+ "generated": {
+  "word_clips": 1844,
+  "sentence_clips": 1844,
+  "missing_files": 0
+ },
+ "engine": {
+  "tts": "Piper 1.9.3",
+  "model": "en_US-libritts-high",
+  "corpus": "LibriTTS (CC BY 4.0)",
+  "model_license": "MIT",
+  "engine_license": "GPL-3.0"
+ },
+ "voices": {
+  "f1": "LibriTTS spk 100",
+  "m1": "LibriTTS spk 300",
+  "f2": "LibriTTS spk 140",
+  "c1": "LibriTTS spk 100, pitch 1.22",
+  "c2": "LibriTTS spk 140, pitch 1.26"
+ },
+ "voice_assignment": {
+  "c1": 357,
+  "f2": 356,
+  "c2": 393,
+  "f1": 373,
+  "m1": 365
+ },
+ "qa": {
+  "method": "every clip transcribed by faster-whisper base.en and small.en; pass = both recognise the text (score >= 0.85); failures re-rolled, re-voiced, or flagged",
+  "clips_checked": 3688,
+  "first_pass_failing": 544,
+  "first_pass_fail_rate": "14.8%",
+  "resolved_by_retry_revoice": 538,
+  "note_skipped_by_script": "check-in, check-out, check-up were skipped by the first script (hyphenated slug) and checked separately: clean",
+  "outstanding": 0
+ },
+ "exceptions": {
+  "road": {
+   "voice": "c1",
+   "length_scale": 1.05,
+   "recogniser_base": "Road.",
+   "recogniser_small": "Rode."
+  },
+  "aunt": {
+   "voice": "c2",
+   "length_scale": 1.2,
+   "recogniser_base": "and",
+   "recogniser_small": "And..."
+  },
+  "bulk buy": {
+   "voice": "f1",
+   "length_scale": 1.05,
+   "recogniser_base": "Book by",
+   "recogniser_small": "Bulk by."
+  },
+  "condolences": {
+   "voice": "f2",
+   "length_scale": 1.05,
+   "recogniser_base": "Condoxes",
+   "recogniser_small": "Condoxes"
+  },
+  "chop": {
+   "voice": "f1",
+   "length_scale": 1.05,
+   "recogniser_base": "Chop.",
+   "recogniser_small": "CHOP"
+  },
+  "bowl": {
+   "voice": "f1",
+   "length_scale": 1.05,
+   "recogniser_base": "Bow.",
+   "recogniser_small": "Bow"
+  }
+ },
+ "flagged": [
+  "condolences: no voice/speed produced a clip both recognisers read exactly; best render (f2) in place, heard as 'Condoxes'. Needs a human ear or removal."
+ ],
+ "regen_caveat": "the six exceptions above override voice_lock.json for these words; a regeneration from the lock alone reverts them",
+ "dropped": {
+  "word": "condolences",
+  "reason": "three independent recognisers never read it back as 'condolences'; owner decision to drop rather than risk teaching a mispronunciation; logged as a known gap for the human-voice phase"
+ }
+}

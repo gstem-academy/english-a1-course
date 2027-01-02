@@ -1,0 +1,54 @@
+{
+ "road": {
+  "voice": "c1",
+  "length_scale": 1.05,
+  "dur": 0.73,
+  "base": "Road.",
+  "small": "Rode.",
+  "score_min": 0.75
+ },
+ "aunt": {
+  "voice": "c2",
+  "length_scale": 1.2,
+  "dur": 0.77,
+  "base": "and",
+  "small": "And...",
+  "score_min": 0.67,
+  "attempts": 1
+ },
+ "bulk buy": {
+  "voice": "f1",
+  "length_scale": 1.05,
+  "dur": 0.9,
+  "base": "Book by",
+  "small": "Bulk by.",
+  "score_min": 0.67,
+  "attempts": 5
+ },
+ "condolences": {
+  "voice": "f2",
+  "length_scale": 1.05,
+  "dur": 1.18,
+  "base": "Condoxes",
+  "small": "Condoxes",
+  "score_min": 0.74,
+  "attempts": 1
+ },
+ "chop": {
+  "voice": "f1",
+  "length_scale": 1.05,
+  "dur": 0.68,
+  "base": "Chop.",
+  "small": "CHOP",
+  "score_min": 1.0
+ },
+ "bowl": {
+  "voice": "f1",
+  "length_scale": 1.05,
+  "dur": 0.69,
+  "base": "Bow.",
+  "small": "Bow",
+  "score_min": 0.86,
+  "attempts": 1
+ }
+}
