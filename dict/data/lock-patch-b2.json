@@ -1,0 +1,115 @@
+{
+ "words": {
+  "surgeon": {
+   "voice": "f1",
+   "file": "audio/w/surgeon.mp3",
+   "was": "c1"
+  },
+  "sight": {
+   "voice": "f1",
+   "file": "audio/w/sight.mp3",
+   "was": "m1"
+  },
+  "bail": {
+   "voice": "f1",
+   "file": "audio/w/bail.mp3",
+   "was": "m1"
+  },
+  "call queue": {
+   "voice": "f1",
+   "file": "audio/w/call-queue.mp3",
+   "was": "f2"
+  },
+  "relapse": {
+   "voice": "f1",
+   "file": "audio/w/relapse.mp3",
+   "was": "m1"
+  }
+ },
+ "examples": {
+  "incur": {
+   "voice": "c2",
+   "text": "You pay a fee if you are late.",
+   "file": "audio/s/incur-cc23219342cc.mp3",
+   "was_voice": "c2",
+   "was_text": "Late payment incurs a fee."
+  },
+  "enterprise": {
+   "voice": "f1",
+   "text": "He runs a small enterprise.",
+   "file": "audio/s/enterprise-052a3c16072e.mp3",
+   "was_voice": "c2",
+   "was_text": "He runs a small enterprise."
+  },
+  "prejudice": {
+   "voice": "c1",
+   "text": "Prejudice is not fair.",
+   "file": "audio/s/prejudice-d5dd19be1c2e.mp3",
+   "was_voice": "c1",
+   "was_text": "Prejudice closes doors."
+  },
+  "revenue": {
+   "voice": "f2",
+   "text": "Our revenue went up.",
+   "file": "audio/s/revenue-09cb103d99ca.mp3",
+   "was_voice": "f2",
+   "was_text": "Revenue grew ten percent."
+  },
+  "premium": {
+   "voice": "f1",
+   "text": "My insurance premium is high.",
+   "file": "audio/s/premium-a5f1eb16ae5b.mp3",
+   "was_voice": "f1",
+   "was_text": "The premium rises every year."
+  },
+  "surgeon": {
+   "voice": "f1",
+   "text": "The surgeon explained the operation.",
+   "file": "audio/s/surgeon-5424e8c423c3.mp3",
+   "was_voice": "c1",
+   "was_text": "The surgeon explained the operation."
+  },
+  "coursework": {
+   "voice": "c1",
+   "text": "Coursework is half the mark.",
+   "file": "audio/s/coursework-f93634d5a7bd.mp3",
+   "was_voice": "c1",
+   "was_text": "Coursework counts for forty percent."
+  },
+  "sight": {
+   "voice": "f1",
+   "text": "The sight was beautiful.",
+   "file": "audio/s/sight-15649147d6e4.mp3",
+   "was_voice": "m1",
+   "was_text": "The sight of the sea calmed him."
+  },
+  "bail": {
+   "voice": "f1",
+   "text": "He was released on bail.",
+   "file": "audio/s/bail-5e45d064f99e.mp3",
+   "was_voice": "m1",
+   "was_text": "He was released on bail."
+  },
+  "steady": {
+   "voice": "f1",
+   "text": "Steady progress beats bursts.",
+   "file": "audio/s/steady-0c69e7aaeb1a.mp3",
+   "was_voice": "c1",
+   "was_text": "Steady progress beats bursts."
+  },
+  "call queue": {
+   "voice": "f1",
+   "text": "The call queue was long today.",
+   "file": "audio/s/call-queue-6a5ad7dd7347.mp3",
+   "was_voice": "f2",
+   "was_text": "The call queue was long today."
+  },
+  "relapse": {
+   "voice": "f1",
+   "text": "Relapse is common without support.",
+   "file": "audio/s/relapse-ceb994bb744c.mp3",
+   "was_voice": "m1",
+   "was_text": "Relapse is common without support."
+  }
+ }
+}

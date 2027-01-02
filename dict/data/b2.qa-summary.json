@@ -1,0 +1,80 @@
+{
+ "level": "B2",
+ "entries": 2434,
+ "clips": 4868,
+ "engine": {
+  "tts": "Piper 1.9.3",
+  "model": "en_US-libritts-high",
+  "corpus": "LibriTTS (CC BY 4.0)",
+  "model_license": "MIT",
+  "engine_license": "GPL-3.0"
+ },
+ "voice_assignment": {
+  "c1": 457,
+  "m1": 488,
+  "f2": 498,
+  "c2": 469,
+  "f1": 522
+ },
+ "qa": {
+  "clips_checked": 4868,
+  "first_pass_failing": 1241,
+  "first_pass_fail_rate": "25.5%",
+  "triage": {
+   "clean_after_retry": 438,
+   "asr_limited": 229,
+   "word_suspects": 127,
+   "sentence_suspects": 447
+  },
+  "stage2_cleared": 515,
+  "second_reader_cleared": 39,
+  "final_fixed_by_reroll_or_voice": "rest",
+  "sentences_rewritten": 6,
+  "outstanding": 0
+ },
+ "rewritten_sentences": [
+  {
+   "en": "Our revenue went up.",
+   "exar": "ارتفعت إيراداتنا.",
+   "file": "audio/s/revenue-09cb103d99ca.mp3"
+  },
+  {
+   "en": "Coursework is half the mark.",
+   "exar": "العمل الفصلي نصف الدرجة.",
+   "file": "audio/s/coursework-f93634d5a7bd.mp3"
+  },
+  {
+   "en": "The sight was beautiful.",
+   "exar": "كان المنظر جميلًا.",
+   "file": "audio/s/sight-15649147d6e4.mp3"
+  },
+  {
+   "en": "My insurance premium is high.",
+   "exar": "قسط تأميني مرتفع.",
+   "file": "audio/s/premium-a5f1eb16ae5b.mp3"
+  },
+  {
+   "en": "You pay a fee if you are late.",
+   "exar": null,
+   "file": "audio/s/incur-cc23219342cc.mp3"
+  },
+  {
+   "en": "Prejudice is not fair.",
+   "exar": null,
+   "file": "audio/s/prejudice-d5dd19be1c2e.mp3"
+  }
+ ],
+ "recogniser_limited": [
+  "sight:word",
+  "bail:word",
+  "call queue:word",
+  "relapse:word",
+  "sight:word",
+  "call queue:word",
+  "relapse:word",
+  "call queue:word",
+  "sight:word",
+  "relapse:word"
+ ],
+ "regen_caveat": "apply data/lock-patch-b2.json to voice_lock.json before any regeneration"
+}

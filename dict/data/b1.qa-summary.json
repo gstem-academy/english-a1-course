@@ -1,7 +1,7 @@
 {
  "level": "B1",
- "entries": 1008,
- "clips": 2016,
+ "entries": 1007,
+ "clips": 2014,
  "engine": {
   "tts": "Piper 1.9.3",
   "model": "en_US-libritts-high",
@@ -51,5 +51,14 @@
    "reason": "the old sentence never read back correctly with any voice; owner rule is to rewrite rather than ship an unconfirmed clip"
   }
  },
- "regen_caveat": "apply data/lock-patch-b1.json to voice_lock.json before any regeneration"
+ "regen_caveat": "apply data/lock-patch-b1.json to voice_lock.json before any regeneration",
+ "merged": {
+  "dropped": [
+   "warm up"
+  ],
+  "kept": [
+   "warm-up"
+  ],
+  "reason": "same sense and the two shared one word clip; hyphenated headword kept"
+ }
 }
