@@ -1,0 +1,19 @@
+{
+ "level": "A1",
+ "clips": 458,
+ "first_pass_fail": 69,
+ "asr_limited": 37,
+ "fixed_first_retry": 17,
+ "fixed_vad_recheck": 6,
+ "fixed_extra_rerolls": 7,
+ "remaining_flagged": [],
+ "note": "all clips machine-verified; end uses c2 by exception",
+ "voice_exceptions": [
+  {
+   "word": "end",
+   "lock_voice": "m1",
+   "used_voice": "c2",
+   "reason": "m1 cannot articulate /end/ distinctly; c2 version verified by two recognisers"
+  }
+ ]
+}
