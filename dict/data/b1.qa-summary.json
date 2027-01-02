@@ -1,0 +1,55 @@
+{
+ "level": "B1",
+ "entries": 1008,
+ "clips": 2016,
+ "engine": {
+  "tts": "Piper 1.9.3",
+  "model": "en_US-libritts-high",
+  "corpus": "LibriTTS (CC BY 4.0)",
+  "model_license": "MIT",
+  "engine_license": "GPL-3.0"
+ },
+ "voices": {
+  "f1": "LibriTTS spk 100",
+  "m1": "LibriTTS spk 300",
+  "f2": "LibriTTS spk 140",
+  "c1": "LibriTTS spk 100, pitch 1.22",
+  "c2": "LibriTTS spk 140, pitch 1.26"
+ },
+ "voice_assignment": {
+  "f1": 216,
+  "m1": 215,
+  "c1": 189,
+  "f2": 196,
+  "c2": 192
+ },
+ "qa": {
+  "method": "every clip transcribed by faster-whisper base.en and small.en; pass = read back correctly; failures re-rolled, re-voiced, or the sentence rewritten",
+  "clips_checked": 2016,
+  "first_pass_failing": 527,
+  "first_pass_fail_rate": "26.1%",
+  "triage": {
+   "clean_after_retry": 168,
+   "asr_limited": 112,
+   "word_suspects": 52,
+   "sentence_suspects": 195
+  },
+  "stage2_cleared": 219,
+  "stage2_left": 28,
+  "second_reader_cleared": 21,
+  "second_reader_left": 7,
+  "final_fixed_by_reroll_or_voice": 7,
+  "sentences_rewritten": 1,
+  "outstanding": 0
+ },
+ "changes": {
+  "gerund_sentence": {
+   "old": "A gerund ends in -ing.",
+   "new": "Swimming is a gerund.",
+   "new_ar": "كلمة Swimming مثال على صيغة الـ gerund.",
+   "new_file": "audio/s/gerund-fdad0215e9ae.mp3",
+   "reason": "the old sentence never read back correctly with any voice; owner rule is to rewrite rather than ship an unconfirmed clip"
+  }
+ },
+ "regen_caveat": "apply data/lock-patch-b1.json to voice_lock.json before any regeneration"
+}

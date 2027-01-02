@@ -1,0 +1,121 @@
+{
+ "words": {
+  "aunt": {
+   "voice": "c2",
+   "file": "audio/w/aunt.mp3",
+   "was": "m1"
+  },
+  "bulk buy": {
+   "voice": "f1",
+   "file": "audio/w/bulk-buy.mp3",
+   "was": "m1"
+  },
+  "chop": {
+   "voice": "f1",
+   "file": "audio/w/chop.mp3",
+   "was": "m1"
+  },
+  "bowl": {
+   "voice": "f1",
+   "file": "audio/w/bowl.mp3",
+   "was": "f2"
+  },
+  "group work": {
+   "voice": "f1",
+   "file": "audio/w/group-work.mp3",
+   "was": "c1"
+  },
+  "dust storm": {
+   "voice": "f1",
+   "file": "audio/w/dust-storm.mp3",
+   "was": "c2"
+  },
+  "gahwa": {
+   "voice": "f2",
+   "file": "audio/w/gahwa.mp3",
+   "was": "f1"
+  },
+  "murtabak": {
+   "voice": "f2",
+   "file": "audio/w/murtabak.mp3",
+   "was": "f1"
+  },
+  "babysit": {
+   "voice": "f2",
+   "file": "audio/w/babysit.mp3",
+   "was": "f1"
+  }
+ },
+ "examples": {
+  "aunt": {
+   "voice": "c2",
+   "text": "My aunt visits us on Friday.",
+   "file": "audio/s/aunt-28909cfb89b1.mp3",
+   "was_voice": "m1",
+   "was_text": "My aunt visits us on Friday."
+  },
+  "bulk buy": {
+   "voice": "f1",
+   "text": "Bulk buy is cheaper.",
+   "file": "audio/s/bulk-buy-8ef13c037d06.mp3",
+   "was_voice": "m1",
+   "was_text": "Bulk buy is cheaper."
+  },
+  "chop": {
+   "voice": "f1",
+   "text": "Chop the onion finely.",
+   "file": "audio/s/chop-0914b71d9a69.mp3",
+   "was_voice": "m1",
+   "was_text": "Chop the onion finely."
+  },
+  "bowl": {
+   "voice": "f1",
+   "text": "The salad is in the bowl.",
+   "file": "audio/s/bowl-4a07eca09938.mp3",
+   "was_voice": "f2",
+   "was_text": "The salad is in the bowl."
+  },
+  "group work": {
+   "voice": "f1",
+   "text": "Group work is part of the grade.",
+   "file": "audio/s/group-work-3e9920ce6e28.mp3",
+   "was_voice": "c1",
+   "was_text": "Group work is part of the grade."
+  },
+  "dust storm": {
+   "voice": "f1",
+   "text": "The dust storm reduced visibility.",
+   "file": "audio/s/dust-storm-313e9bb7bdb1.mp3",
+   "was_voice": "c2",
+   "was_text": "The dust storm reduced visibility."
+  },
+  "gahwa": {
+   "voice": "c1",
+   "text": "Gahwa is served with dates.",
+   "file": "audio/s/gahwa-e97a2d324b87.mp3",
+   "was_voice": "f1",
+   "was_text": "Gahwa is served with dates."
+  },
+  "murtabak": {
+   "voice": "f2",
+   "text": "Murtabak is cut into squares.",
+   "file": "audio/s/murtabak-79647cbe7657.mp3",
+   "was_voice": "f1",
+   "was_text": "Murtabak is cut into squares."
+  },
+  "gerund": {
+   "voice": "f2",
+   "text": "Swimming is a gerund.",
+   "file": "audio/s/gerund-fdad0215e9ae.mp3",
+   "was_voice": "f2",
+   "was_text": "A gerund ends in -ing."
+  },
+  "babysit": {
+   "voice": "f2",
+   "text": "She babysits on Fridays.",
+   "file": "audio/s/babysit-a32b7ce1a034.mp3",
+   "was_voice": "f1",
+   "was_text": "She babysits on Fridays."
+  }
+ }
+}

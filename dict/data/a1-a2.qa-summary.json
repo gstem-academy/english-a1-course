@@ -1,7 +1,7 @@
 {
  "level": "A1-A2",
- "entries": 1843,
- "clips": 3686,
+ "entries": 1840,
+ "clips": 3680,
  "generated": {
   "word_clips": 1844,
   "sentence_clips": 1844,
@@ -82,5 +82,18 @@
  "dropped": {
   "word": "condolences",
   "reason": "three independent recognisers never read it back as 'condolences'; owner decision to drop rather than risk teaching a mispronunciation; logged as a known gap for the human-voice phase"
+ },
+ "merged": {
+  "dropped": [
+   "check in",
+   "check out",
+   "check up"
+  ],
+  "kept": [
+   "check-in",
+   "check-out",
+   "check-up"
+  ],
+  "reason": "near-duplicate pairs sharing one word clip; the hyphenated form is the standard headword"
  }
 }
